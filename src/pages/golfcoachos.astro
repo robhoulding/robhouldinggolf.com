@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ecosystem } from '../content/site';
+
+const title = 'Why I Built GolfCoachOS | Rob Houlding';
+const description =
+  'A founder’s explanation of GolfCoachOS—built so coaches can understand the complete player and make better decisions, not store more disconnected data.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/golfcoachos">
+  <section class="bg-navy text-warm section-pad">
+    <div class="container-site max-w-3xl">
+      <p class="eyebrow">Founder perspective</p>
+      <h1 class="mt-4 text-4xl md:text-5xl text-warm">Why I Built GolfCoachOS</h1>
+      <p class="mt-6 text-lg text-warm/75">
+        After decades of coaching, I did not believe golf needed another place to store videos, lesson notes or
+        numbers. It needed a way to understand those things together—in the context of the individual player.
+      </p>
+    </div>
+  </section>
+
+  <article class="section-pad bg-warm">
+    <div class="container-site prose-editorial">
+      <h2>The industry problem</h2>
+      <p>
+        Golf became exceptional at measuring players. Coaches were still left to connect the dots—across lessons,
+        goals, practice, communication, performance technology and history—often in fragmented tools that never
+        formed a coherent picture of the person being coached.
+      </p>
+
+      <h2>The Coaching in Context foundation</h2>
+      <p>
+        GolfCoachOS is built on Coaching in Context™: who is the player, where are they now, and what is the right
+        next step? The platform exists to support that judgment—not to replace it with dashboards.
+      </p>
+
+      <h2>A connected ecosystem</h2>
+      <p>
+        The same philosophy extends across environments responsible for long-term development—individual coaches,
+        academies, families, college programs and high-school teams—through a connected product ecosystem with
+        GolfCoachOS as the foundational engine.
+      </p>
+
+      <ul>
+        <li>
+          <a href={ecosystem.foundational.href}>{ecosystem.foundational.name}</a> — {ecosystem.foundational.blurb}
+        </li>
+        {
+          ecosystem.products.map((p) => (
+            <li>
+              <a href={p.href}>{p.name}</a> — {p.blurb}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Who it serves</h2>
+      <p>
+        Serious coaches, academy leaders, committed families and program directors who need clearer development
+        decisions and stronger businesses—without treating players as collections of disconnected metrics.
+      </p>
+
+      <h2>Why the coach remains responsible</h2>
+      <p>
+        No platform can know a player the way a committed coach can. GolfCoachOS is designed to put information in
+        context so the coach can decide—with greater confidence, continuity and care.
+      </p>
+
+      <div class="mt-12 flex flex-wrap gap-3 not-prose">
+        <a
+          href={ecosystem.foundational.href}
+          class="btn-primary"
+          data-analytics="explore-golfcoachos"
+        >
+          Explore GolfCoachOS.com
+        </a>
+        <a href="/coaching-in-context" class="btn-secondary">Explore Coaching in Context</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

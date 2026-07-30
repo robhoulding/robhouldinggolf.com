@@ -1,0 +1,146 @@
+---
+import { contactReasons } from '../content/site';
+
+interface Props {
+  defaultReason?: string;
+}
+
+const { defaultReason = '' } = Astro.props;
+const reasonFromQuery = Astro.url.searchParams.get('reason') ?? defaultReason;
+---
+
+<form
+  id="contact-form"
+  class="space-y-5"
+  method="post"
+  action="/api/contact.php"
+  novalidate
+>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="block text-sm font-semibold text-navy mb-1.5">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+      />
+    </div>
+    <div>
+      <label for="email" class="block text-sm font-semibold text-navy mb-1.5">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="organization" class="block text-sm font-semibold text-navy mb-1.5">Organization</label>
+      <input
+        id="organization"
+        name="organization"
+        type="text"
+        autocomplete="organization"
+        class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+      />
+    </div>
+    <div>
+      <label for="role" class="block text-sm font-semibold text-navy mb-1.5">Role</label>
+      <input
+        id="role"
+        name="role"
+        type="text"
+        class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="reason" class="block text-sm font-semibold text-navy mb-1.5">Reason for contact</label>
+    <select
+      id="reason"
+      name="reason"
+      required
+      class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+    >
+      <option value="" disabled selected={!reasonFromQuery}>Select a reason</option>
+      {
+        contactReasons.map((r) => (
+          <option value={r.value} selected={reasonFromQuery === r.value}>
+            {r.label}
+          </option>
+        ))
+      }
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-semibold text-navy mb-1.5">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows="6"
+      class="w-full rounded-sm border border-stone bg-white px-3 py-2.5 text-charcoal focus:border-green"
+    ></textarea>
+  </div>
+
+  <div id="form-status" class="hidden text-sm" role="status" aria-live="polite"></div>
+
+  <button type="submit" class="btn-primary" data-analytics="contact-submit">
+    Send message
+  </button>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form || !status) return;
+
+    const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submit) submit.disabled = true;
+
+    status.classList.remove('hidden', 'text-green', 'text-red-700');
+    status.textContent = 'Sending…';
+
+    try {
+      const body = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body,
+        headers: { Accept: 'application/json' },
+      });
+
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; message?: string };
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || data.message || 'Unable to send your message.');
+      }
+
+      status.classList.add('text-green');
+      status.textContent = data.message || 'Thank you. Your message has been sent.';
+      form.reset();
+    } catch (err) {
+      status.classList.add('text-red-700');
+      status.textContent =
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong. Please email ROB@ROBHOULDINGGOLF.COM directly.';
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+</script>

@@ -1,0 +1,15 @@
+---
+import { credibility } from '../content/site';
+---
+
+<section class="border-y border-stone/70 bg-white" aria-label="Recognition">
+  <div class="container-site py-8 md:py-10">
+    <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:gap-x-12">
+      {
+        credibility.map((item) => (
+          <li class="text-center text-sm text-charcoal/75 max-w-[14rem] leading-snug">{item}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

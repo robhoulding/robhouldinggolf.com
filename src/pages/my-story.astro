@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FounderPortraitPlaceholder from '../components/FounderPortraitPlaceholder.astro';
+import { facts, biography, site, ecosystem } from '../content/site';
+
+const title = 'My Story | Rob Houlding';
+const description =
+  'The coaching journey of Rob Houlding—from decades of long-term player development to Coaching in Context™ and GolfCoachOS.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/my-story">
+  <section class="bg-navy text-warm section-pad">
+    <div class="container-site grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="eyebrow">My Story</p>
+        <h1 class="mt-4 text-4xl md:text-5xl text-warm">A Lifetime Developing Players. A Mission Advancing Coaches.</h1>
+        <p class="mt-5 text-warm/75 max-w-xl">
+          This is not a résumé. It is the path that led from long-term player development to building what coaches
+          need next.
+        </p>
+      </div>
+      <FounderPortraitPlaceholder />
+    </div>
+  </section>
+
+  <article class="section-pad bg-warm">
+    <div class="container-site prose-editorial">
+      <h2>Early coaching and competitive foundation</h2>
+      <p>
+        Rob’s career as a {facts.pgaClass} has been shaped by competitive golf and, more importantly, by the
+        responsibility of guiding players over years—not sessions. The work began with a simple standard: know the
+        player deeply enough to make the next decision with confidence.
+      </p>
+
+      <h2>Commitment to junior and long-term development</h2>
+      <p>
+        For {facts.decadesInDevelopment}, the centre of gravity was junior and developmental golf—helping athletes
+        grow through biological change, skill acquisition, competition pressure and the realities of family, school
+        and training load. Short-term fixes were never the goal. Durable development was.
+      </p>
+
+      <h2>Players and pathways over time</h2>
+      <p>
+        Extended coaching relationships carried players from junior golf into national competition, collegiate
+        pathways and professional golf. Where relationships are public and already identified in Rob’s coaching
+        history, they are named carefully and without exaggeration
+        {
+          facts.playersMentioned.length > 0 && (
+            <>
+              —including {facts.playersMentioned.map((p) => p.name).join(' and ')}
+            </>
+          )
+        }.
+      </p>
+      <p>
+        The lasting lesson was not a single swing model or technology stack. It was that better outcomes come from
+        better decisions made consistently in context.
+      </p>
+
+      <h2>Coaching philosophy</h2>
+      <p class="quote-block">Who is the player? Where are they now? What is the right next step?</p>
+      <p>
+        That question became Coaching in Context™: technical information understood alongside maturity, capacity,
+        history, readiness, environment and goals—with evidence tracked over time.
+      </p>
+
+      <h2>Professional recognition</h2>
+      <p>
+        Recognition followed the work, not the other way around: {facts.nationalTeacherOfTheYear}; {facts.golfDigest}
+        ({facts.golfDigestYear}). These honours reflect a career centred on player development rather than personal
+        branding.
+      </p>
+
+      <h2>The problem in modern coaching</h2>
+      <p>
+        As golf became exceptional at measuring players, coaches were still left to connect the dots—across lessons,
+        practice, performance, communication and technology—often alone, and often without a durable system for
+        judgment.
+      </p>
+
+      <h2>Creation of GolfCoachOS</h2>
+      <p>
+        {biography.mission}
+      </p>
+
+      <h2>Current mission</h2>
+      <p>
+        Rob is not retiring from coaching or abandoning that history. The experience is the foundation for a broader
+        mission: helping coaches make better decisions, build stronger businesses and create healthier long-term
+        development environments for players.
+      </p>
+
+      <div class="mt-12 flex flex-wrap gap-3 not-prose">
+        <a href={ecosystem.foundational.href} class="btn-primary" data-analytics="explore-golfcoachos">
+          Explore GolfCoachOS
+        </a>
+        <a href="/contact?reason=speaking" class="btn-secondary">Speaking & collaboration</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

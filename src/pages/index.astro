@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FounderPortraitPlaceholder from '../components/FounderPortraitPlaceholder.astro';
+import CredibilityStrip from '../components/CredibilityStrip.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
+import {
+  site,
+  seoDefaults,
+  facts,
+  biography,
+  audiences,
+  speakingTopics,
+  insightThemes,
+  ecosystem,
+} from '../content/site';
+import { getPublishedInsights } from '../content/insights';
+
+const published = getPublishedInsights().slice(0, 3);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.brand,
+    url: site.url,
+    description: seoDefaults.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+    jobTitle: 'Golf Coach and Founder of GolfCoachOS',
+    email: site.email,
+    sameAs: [site.social.facebook, site.social.instagram],
+    knowsAbout: [
+      'Long-term player development',
+      'Coaching in Context',
+      'GolfCoachOS',
+      'Coach education',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.brand,
+    url: site.url,
+    logo: new URL('/images/logo.png', site.url).toString(),
+    founder: { '@type': 'Person', name: site.name },
+  },
+];
+---
+
+<BaseLayout title={seoDefaults.title} description={seoDefaults.description} jsonLd={jsonLd}>
+  <section class="bg-navy text-warm overflow-hidden">
+    <div class="container-site grid lg:grid-cols-2 gap-10 lg:gap-14 items-center py-14 md:py-20 lg:py-24">
+      <div class="fade-up">
+        <p class="eyebrow">Rob Houlding · Coach · Founder · Author</p>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] text-warm">
+          I Spent a Lifetime Developing Players.<br class="hidden sm:block" />
+          <span class="text-warm/90">Now I’m Building What Golf Coaches Need Next.</span>
+        </h1>
+        <p class="mt-6 text-base md:text-lg text-warm/75 max-w-xl">
+          Rob Houlding is an internationally recognized long-term player-development coach and the founder of
+          GolfCoachOS—the connected coaching ecosystem designed to help coaches make better decisions, build
+          stronger businesses and develop players with greater context.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={ecosystem.foundational.href}
+            class="btn-primary-on-dark"
+            data-analytics="explore-golfcoachos"
+          >
+            Explore the GolfCoachOS Ecosystem
+          </a>
+          <a href="/my-story" class="btn-secondary-on-dark">Discover My Coaching Story</a>
+        </div>
+        <p class="mt-8 quote-block border-gold/60 text-warm/90 text-lg md:text-xl max-w-lg">
+          Great coaching has never been about collecting more information. It is about understanding what
+          matters most for the player in front of you.
+        </p>
+      </div>
+      <div class="fade-up-delay">
+        <FounderPortraitPlaceholder />
+      </div>
+    </div>
+  </section>
+
+  <CredibilityStrip />
+
+  <section class="section-pad bg-warm">
+    <div class="container-site grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div>
+        <img
+          src="/images/coaching-legacy.jpg"
+          alt="Rob Houlding coaching on the range—part of a long career in player development"
+          width="1024"
+          height="393"
+          class="w-full rounded-sm object-cover aspect-[21/9] md:aspect-[16/9] bg-stone"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <h2 class="text-3xl md:text-4xl">The Work Has Evolved. The Purpose Has Not.</h2>
+        <div class="mt-5 space-y-4 text-charcoal/80">
+          <p>
+            For {facts.decadesInDevelopment}, Rob’s work has centred on one question: what does this individual
+            player need next?
+          </p>
+          <p>
+            That question guided the long-term development of juniors, national champions, national-team athletes
+            and PGA Tour players. It now guides a broader mission—to give coaches the context, systems and support
+            required to make better decisions for every player they serve.
+          </p>
+          <p class="font-semibold text-navy">This is not a departure from coaching. It is the next expression of it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container-site grid lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-3">
+        <h2 class="text-3xl md:text-4xl">Built Through Long-Term Player Development</h2>
+        <div class="mt-6 space-y-4 text-charcoal/80">
+          <p>
+            Rob’s coaching history is a story of developing players over years rather than chasing short-term
+            fixes—understanding biological, physical, mental, technical and environmental context together.
+          </p>
+          <p>
+            That work included mentoring players through junior golf, national competition, college and
+            professional golf, and learning that great outcomes come from better decisions made consistently over
+            time. The person and the development journey matter more than isolated data.
+          </p>
+          <p>
+            {facts.pgaClass}, a {facts.nationalTeacherOfTheYear} and a {facts.golfDigest}. His career has centred
+            on long-term player development, including extended coaching relationships with players who progressed
+            from junior golf to national success and the PGA Tour
+            {
+              facts.playersMentioned.length > 0 && (
+                <>
+                  —including {facts.playersMentioned.map((p) => p.name).join(' and ')}
+                </>
+              )
+            }.
+          </p>
+        </div>
+      </div>
+      <aside class="lg:col-span-2 rounded-sm border border-stone bg-warm p-6 md:p-7 h-fit">
+        <p class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Selected recognition</p>
+        <ul class="mt-4 space-y-3 text-sm text-charcoal/80">
+          <li>{facts.nationalTeacherOfTheYear}</li>
+          <li>{facts.golfDigest} ({facts.golfDigestYear})</li>
+          <li>{facts.pgaClass}</li>
+          <li>{facts.decadesInDevelopment} developing players</li>
+          <li>Founder, GolfCoachOS</li>
+        </ul>
+        <a href="/my-story" class="mt-6 inline-block text-sm font-semibold text-green hover:text-navy">
+          Read the full story →
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-pad bg-navy-2 text-warm">
+    <div class="container-site max-w-4xl">
+      <h2 class="text-3xl md:text-4xl text-warm">
+        Golf Became Exceptional at Measuring Players.<br />
+        Coaches Were Still Left to Connect the Dots.
+      </h2>
+      <p class="mt-5 text-warm/75">
+        Modern golf technology can measure almost everything: ball flight, movement, pressure, strength, practice
+        and performance. But the coach is still responsible for understanding:
+      </p>
+      <ul class="mt-5 grid sm:grid-cols-2 gap-2 text-sm text-warm/85">
+        <li class="border border-warm/15 rounded-sm px-4 py-3">Who is this player?</li>
+        <li class="border border-warm/15 rounded-sm px-4 py-3">Where are they now?</li>
+        <li class="border border-warm/15 rounded-sm px-4 py-3">What is changing?</li>
+        <li class="border border-warm/15 rounded-sm px-4 py-3">What deserves attention?</li>
+        <li class="border border-warm/15 rounded-sm px-4 py-3 sm:col-span-2">What is the right next step?</li>
+      </ul>
+      <p class="mt-6 text-warm/75">
+        GolfCoachOS was created to connect the player’s lessons, goals, practice, communication, performance,
+        technology and history—so information can become coaching intelligence and better decisions.
+      </p>
+      <a href="https://www.golfcoachos.com" class="btn-primary-on-dark mt-8" data-analytics="explore-golfcoachos">
+        Visit GolfCoachOS.com
+      </a>
+    </div>
+  </section>
+
+  <EcosystemSection />
+
+  <section class="section-pad bg-warm">
+    <div class="container-site grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-3xl md:text-4xl">Coaching in Context™</h2>
+        <p class="mt-6 quote-block">Who is the player? Where are they now? What is the right next step?</p>
+        <p class="mt-6 text-charcoal/80">
+          Coaching in Context™ means understanding technical information alongside biological maturity, physical
+          capacity, skill history, mental and emotional readiness, competitive environment, life and training load,
+          player goals, and evidence over time.
+        </p>
+        <p class="mt-4 font-semibold text-navy">
+          Technology should inform the coach’s judgment—not replace it.
+        </p>
+        <a href="/coaching-in-context" class="btn-primary mt-8">Explore Coaching in Context</a>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-3 text-sm">
+        {
+          [
+            'Biological maturity',
+            'Physical capacity',
+            'Skill history',
+            'Mental & emotional readiness',
+            'Competitive environment',
+            'Life & training load',
+            'Player goals',
+            'Evidence over time',
+          ].map((item) => (
+            <li class="rounded-sm border border-stone bg-white px-4 py-3 text-charcoal/80">{item}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container-site">
+      <h2 class="text-3xl md:text-4xl max-w-2xl">Helping the People Responsible for Player Development</h2>
+      <div class="mt-10 grid sm:grid-cols-2 gap-5">
+        {
+          audiences.map((a) => (
+            <a
+              href={a.href}
+              class="group rounded-sm border border-stone p-6 hover:border-green/50 hover:bg-warm transition"
+            >
+              <h3 class="text-xl font-serif text-navy group-hover:text-green">{a.title}</h3>
+              <p class="mt-2 text-sm text-charcoal/75">{a.blurb}</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-green">Learn more →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl md:text-4xl">Ideas for the Future of Coaching</h2>
+        <a href="/insights" class="text-sm font-semibold text-green hover:text-navy">View insights →</a>
+      </div>
+      {
+        published.length > 0 ? (
+          <div class="mt-8 grid md:grid-cols-3 gap-5">
+            {published.map((insight) => (
+              <a href={`/insights/${insight.slug}`} class="rounded-sm border border-stone bg-white p-5 hover:border-navy/30">
+                <p class="text-xs uppercase tracking-wider text-gold">{insight.topic}</p>
+                <h3 class="mt-2 font-serif text-lg text-navy">{insight.title}</h3>
+                <p class="mt-2 text-sm text-charcoal/70">{insight.description}</p>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="mt-8">
+            <p class="text-charcoal/75 max-w-2xl">
+              Writing and video will appear here as published. Until then, these are the themes guiding the work:
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {insightThemes.map((t) => (
+                <li class="rounded-sm border border-stone bg-white px-3 py-2 text-sm text-charcoal/80">{t}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container-site grid lg:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-3xl md:text-4xl">Speaking, Education and Industry Collaboration</h2>
+        <p class="mt-5 text-charcoal/80">
+          Rob has presented at professional coaching conferences and education forums internationally. His current
+          work brings together long-term player development, coach decision-making, technology, AI and the business
+          of modern coaching.
+        </p>
+        <a href="/contact?reason=speaking" class="btn-primary mt-8" data-analytics="speaking-inquiry">
+          Invite Rob to Speak
+        </a>
+      </div>
+      <ul class="space-y-2">
+        {
+          speakingTopics.map((t) => (
+            <li class="border-b border-stone py-3 text-navy font-medium">{t}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-pad bg-navy text-warm">
+    <div class="container-site grid lg:grid-cols-5 gap-10 items-center">
+      <div class="lg:col-span-2">
+        <FounderPortraitPlaceholder class="max-w-sm mx-auto lg:mx-0" />
+      </div>
+      <div class="lg:col-span-3">
+        <h2 class="text-3xl md:text-4xl text-warm">About Rob Houlding</h2>
+        <p class="mt-5 text-warm/75">{biography.short}</p>
+        <p class="mt-4 text-warm/75">{biography.mission}</p>
+        <a href="/my-story" class="btn-secondary-on-dark mt-8">My Story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm text-center">
+    <div class="container-site max-w-3xl">
+      <h2 class="text-3xl md:text-5xl">
+        The Future of Golf Coaching Isn’t Coming.<br />
+        It Just Arrived.
+      </h2>
+      <p class="mt-6 lead mx-auto">
+        The next generation of coaching will not be defined by more apps, more dashboards or more isolated
+        measurements. It will be defined by coaches who can connect information, understand the individual and make
+        better decisions.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="https://www.golfcoachos.com" class="btn-primary" data-analytics="explore-golfcoachos">
+          Explore GolfCoachOS
+        </a>
+        <a href="/contact" class="btn-secondary">Connect With Rob</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

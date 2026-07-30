@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../content/site';
+
+const title = 'Contact | Rob Houlding';
+const description =
+  'Contact Rob Houlding for speaking invitations, coaching education, GolfCoachOS, academy partnerships and industry collaboration.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/contact">
+  <section class="bg-navy text-warm section-pad">
+    <div class="container-site max-w-3xl">
+      <p class="eyebrow">Contact</p>
+      <h1 class="mt-4 text-4xl md:text-5xl text-warm">Connect With Rob</h1>
+      <p class="mt-5 text-warm/75">
+        For speaking, education, ecosystem partnerships and industry collaboration. For product support, please use
+        the relevant GolfCoachOS property.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-warm">
+    <div class="container-site grid lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-3">
+        <ContactForm />
+        <p class="mt-6 text-xs text-charcoal/55 max-w-xl">
+          Messages are delivered by email when the server is configured with a Resend API key. If delivery is not
+          configured, the form will report the error clearly rather than pretending a message was sent.
+        </p>
+      </div>
+      <aside class="lg:col-span-2 space-y-6">
+        <div class="rounded-sm border border-stone bg-white p-6">
+          <p class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Direct</p>
+          <p class="mt-3">
+            <a class="font-semibold text-navy hover:text-green" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          {
+            site.phone && (
+              <p class="mt-2">
+                <a class="text-charcoal/80 hover:text-navy" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>
+                  {site.phone}
+                </a>
+              </p>
+            )
+          }
+        </div>
+        <div class="rounded-sm border border-stone bg-white p-6">
+          <p class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Social</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li>
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-green">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" class="hover:text-green">
+                Facebook
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

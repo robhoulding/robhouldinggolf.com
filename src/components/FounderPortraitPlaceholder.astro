@@ -1,0 +1,35 @@
+---
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = 'NEW FOUNDER PORTRAIT — AUTHENTIC PHOTOGRAPH REQUIRED', class: className = '' } =
+  Astro.props;
+---
+
+<figure
+  class:list={[
+    'relative overflow-hidden rounded-sm bg-navy-2 border border-warm/10 aspect-[4/5] md:aspect-[5/6] min-h-[280px]',
+    className,
+  ]}
+>
+  <div
+    class="absolute inset-0 opacity-40"
+    style="background:
+      radial-gradient(ellipse at 30% 20%, rgba(184,154,91,0.25), transparent 55%),
+      linear-gradient(160deg, #0E2A3B 0%, #071B2B 55%, #123447 100%);"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+    <div class="mb-4 h-16 w-16 rounded-full border border-warm/25 bg-warm/5" aria-hidden="true"></div>
+    <p class="max-w-[14rem] text-[11px] font-semibold uppercase tracking-[0.14em] text-gold leading-relaxed">
+      {label}
+    </p>
+    <p class="mt-3 max-w-xs text-xs text-warm/55">
+      Recommended: Rob mentoring younger coaches in an academy or clubhouse setting—editorial, documentary, calm.
+    </p>
+  </div>
+  <figcaption class="sr-only">{label}</figcaption>
+</figure>

@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #071b2b;
+  --color-navy-2: #0e2a3b;
+  --color-green: #22a06b;
+  --color-green-dark: #1a8055;
+  --color-warm: #f6f3ec;
+  --color-stone: #d9d5cc;
+  --color-charcoal: #202629;
+  --color-gold: #b89a5b;
+  --color-white: #ffffff;
+
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Georgia", "Times New Roman", ui-serif, serif;
+
+  --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-warm text-charcoal font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-navy tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-[var(--spacing-gutter)];
+  }
+
+  .section-pad {
+    padding-block: var(--spacing-section);
+  }
+
+  .eyebrow {
+    @apply text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold;
+  }
+
+  .lead {
+    @apply text-lg md:text-xl text-charcoal/80 max-w-3xl;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-primary-on-dark,
+  .btn-secondary-on-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-green text-white hover:bg-green-dark focus-visible:outline-green;
+  }
+
+  .btn-secondary {
+    @apply border border-navy/25 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-warm focus-visible:outline-navy;
+  }
+
+  .btn-primary-on-dark {
+    @apply bg-green text-white hover:bg-green-dark focus-visible:outline-green;
+  }
+
+  .btn-secondary-on-dark {
+    @apply border border-warm/40 bg-transparent text-warm hover:border-warm hover:bg-warm/10 focus-visible:outline-warm;
+  }
+
+  .prose-editorial {
+    @apply max-w-3xl space-y-5 text-charcoal/85;
+  }
+
+  .prose-editorial h2 {
+    @apply mt-10 mb-3 text-2xl md:text-3xl;
+  }
+
+  .prose-editorial h3 {
+    @apply mt-8 mb-2 text-xl;
+  }
+
+  .prose-editorial ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .quote-block {
+    @apply border-l-2 border-gold pl-5 font-serif text-xl md:text-2xl text-navy leading-snug;
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+
+  .fade-up-delay {
+    animation: fade-up 0.7s ease-out 0.12s both;
+  }
+
+  .fade-up-delay-2 {
+    animation: fade-up 0.7s ease-out 0.24s both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

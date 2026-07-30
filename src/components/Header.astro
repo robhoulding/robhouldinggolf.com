@@ -1,0 +1,107 @@
+---
+import { nav, ecosystem, site } from '../content/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-40 border-b border-stone/60 bg-warm/95 backdrop-blur-md">
+  <div class="container-site flex items-center justify-between gap-4 py-3 md:py-4">
+    <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label={`${site.name} home`}>
+      <img
+        src="/images/logo.png"
+        alt=""
+        width="84"
+        height="44"
+        class="h-9 w-auto md:h-10"
+      />
+      <span class="hidden sm:block font-serif text-lg text-navy leading-tight group-hover:text-navy-2">
+        Rob Houlding
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+      {
+        nav.map((item) => {
+          const hrefNorm = item.href.replace(/\/$/, '') || '/';
+          const active = path === hrefNorm;
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'px-2.5 py-2 text-sm font-medium rounded-sm',
+                active ? 'text-navy' : 'text-charcoal/70 hover:text-navy',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={ecosystem.foundational.href}
+        class="btn-primary text-xs sm:text-sm px-3 sm:px-4 py-2.5"
+        data-analytics="explore-golfcoachos"
+      >
+        Explore GolfCoachOS
+      </a>
+      <button
+        type="button"
+        class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-sm border border-navy/20 text-navy"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-mobile-nav-toggle
+      >
+        <span class="sr-only">Open menu</span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="lg:hidden hidden border-t border-stone/70 bg-warm" hidden>
+    <nav class="container-site flex flex-col py-3" aria-label="Mobile">
+      {
+        nav.map((item) => {
+          const hrefNorm = item.href.replace(/\/$/, '') || '/';
+          const active = path === hrefNorm;
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'py-3 text-base font-medium border-b border-stone/50 last:border-0',
+                active ? 'text-navy' : 'text-charcoal/80',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-mobile-nav-toggle]');
+  const panel = document.getElementById('mobile-nav');
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = panel.hasAttribute('hidden') === false && !panel.classList.contains('hidden');
+      if (open) {
+        panel.hidden = true;
+        panel.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        panel.hidden = false;
+        panel.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+</script>

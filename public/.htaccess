@@ -1,0 +1,62 @@
+# GreenGeeks / Apache — RobHouldingGolf.com
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS when available
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # --- Base44 auth (no SEO value) ---
+  RewriteRule ^(login|register|forgot-password|reset-password)/?$ / [R=301,L,NC]
+
+  # --- Base44 primary pages ---
+  RewriteRule ^Home/?$ / [R=301,L,NC]
+  RewriteRule ^About/?$ /my-story [R=301,L,NC]
+  RewriteRule ^about/?$ /my-story [R=301,L,NC]
+  RewriteRule ^Programs/?$ /my-story [R=301,L,NC]
+  RewriteRule ^programs/?$ /my-story [R=301,L,NC]
+  RewriteRule ^Contact/?$ /contact [R=301,L,NC]
+
+  # --- Legacy WordPress-era paths (Wayback / backlinks) ---
+  RewriteRule ^about-rob-2/?$ /my-story [R=301,L,NC]
+  RewriteRule ^about-us/?$ /my-story [R=301,L,NC]
+  RewriteRule ^contacts/?$ /contact [R=301,L,NC]
+  RewriteRule ^programs-3/?$ /my-story [R=301,L,NC]
+  RewriteRule ^junior-development/?$ /my-story [R=301,L,NC]
+  RewriteRule ^private-coaching/?$ /my-story [R=301,L,NC]
+  RewriteRule ^club-fitting/?$ /my-story [R=301,L,NC]
+  RewriteRule ^facilities/?$ / [R=301,L,NC]
+  RewriteRule ^our-team/?$ /my-story [R=301,L,NC]
+  RewriteRule ^what-people-are-saying/?$ /my-story [R=301,L,NC]
+  RewriteRule ^client-results-the-past-5-years/?$ /my-story [R=301,L,NC]
+  RewriteRule ^articles(/.*)?$ /insights [R=301,L,NC]
+  RewriteRule ^my-clients-2(/.*)?$ /my-story [R=301,L,NC]
+  RewriteRule ^professionals(/.*)?$ /my-story [R=301,L,NC]
+  RewriteRule ^services-2/?$ /my-story [R=301,L,NC]
+  RewriteRule ^elite-amateurs/?$ /my-story [R=301,L,NC]
+  RewriteRule ^shop/?$ / [R=301,L,NC]
+  RewriteRule ^gift-certificates/?$ / [R=301,L,NC]
+
+  # Keep PHP API reachable
+  RewriteRule ^api/ - [L]
+
+  # Serve existing files/directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Astro trailing-slash / clean URLs: try file, then directory index
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Security headers (best-effort on shared hosting)
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
