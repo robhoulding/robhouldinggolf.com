@@ -1,18 +1,31 @@
 @import "tailwindcss";
 
+/* Aligned with GolfCoachOS brand tokens */
 @theme {
-  --color-navy: #071b2b;
-  --color-navy-2: #0e2a3b;
+  --color-page: #070f1e;
+  --color-elevated: #191919;
+  --color-surface: #111827;
+  --color-surface-alt: #414141;
+  --color-ink: #ffffff;
+  --color-muted: #c1c1c1;
+  --color-accent: #ec691a;
+  --color-accent-dark: #d45e16;
+  --color-line: #2a3140;
   --color-green: #22a06b;
   --color-green-dark: #1a8055;
-  --color-warm: #f6f3ec;
-  --color-stone: #d9d5cc;
-  --color-charcoal: #202629;
-  --color-gold: #b89a5b;
+
+  /* Legacy aliases used in markup — mapped to dark system */
+  --color-navy: #070f1e;
+  --color-navy-2: #111827;
+  --color-warm: #191919;
+  --color-stone: #2a3140;
+  --color-charcoal: #c1c1c1;
+  --color-gold: #ec691a;
   --color-white: #ffffff;
 
-  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", "Georgia", "Times New Roman", ui-serif, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Oswald", ui-sans-serif, system-ui, sans-serif;
 
   --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
   --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
@@ -38,21 +51,26 @@
   }
 
   body {
-    @apply bg-warm text-charcoal font-sans antialiased;
+    @apply bg-page text-ink font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -8%, rgba(236, 105, 26, 0.07), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(25, 25, 25, 0.9), transparent 55%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-serif text-navy tracking-tight;
+    @apply font-display text-ink tracking-tight;
     text-wrap: balance;
+    font-weight: 500;
   }
 
   p {
@@ -61,6 +79,11 @@
 
   a {
     @apply transition-colors;
+  }
+
+  ::selection {
+    background: rgba(236, 105, 26, 0.35);
+    color: #fff;
   }
 }
 
@@ -74,11 +97,11 @@
   }
 
   .eyebrow {
-    @apply text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold;
+    @apply text-xs font-sans font-semibold uppercase tracking-[0.18em] text-accent;
   }
 
   .lead {
-    @apply text-lg md:text-xl text-charcoal/80 max-w-3xl;
+    @apply text-lg md:text-xl text-muted max-w-3xl;
   }
 
   .btn,
@@ -89,40 +112,38 @@
     @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
   }
 
-  .btn-primary {
-    @apply bg-green text-white hover:bg-green-dark focus-visible:outline-green;
-  }
-
-  .btn-secondary {
-    @apply border border-navy/25 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-warm focus-visible:outline-navy;
-  }
-
+  .btn-primary,
   .btn-primary-on-dark {
-    @apply bg-green text-white hover:bg-green-dark focus-visible:outline-green;
+    @apply bg-accent text-white hover:bg-accent-dark focus-visible:outline-accent;
   }
 
+  .btn-secondary,
   .btn-secondary-on-dark {
-    @apply border border-warm/40 bg-transparent text-warm hover:border-warm hover:bg-warm/10 focus-visible:outline-warm;
+    @apply border border-white/25 bg-transparent text-ink hover:border-white hover:bg-white/5 focus-visible:outline-white;
   }
 
   .prose-editorial {
-    @apply max-w-3xl space-y-5 text-charcoal/85;
+    @apply max-w-3xl space-y-5 text-muted;
   }
 
   .prose-editorial h2 {
-    @apply mt-10 mb-3 text-2xl md:text-3xl;
+    @apply mt-10 mb-3 text-2xl md:text-3xl text-ink;
   }
 
   .prose-editorial h3 {
-    @apply mt-8 mb-2 text-xl;
+    @apply mt-8 mb-2 text-xl text-ink;
   }
 
   .prose-editorial ul {
     @apply list-disc space-y-2 pl-5;
   }
 
+  .prose-editorial a {
+    @apply text-accent hover:text-ink;
+  }
+
   .quote-block {
-    @apply border-l-2 border-gold pl-5 font-serif text-xl md:text-2xl text-navy leading-snug;
+    @apply border-l-2 border-accent pl-5 font-display text-xl md:text-2xl text-ink leading-snug tracking-wide;
   }
 
   .fade-up {

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FounderPortraitPlaceholder from '../components/FounderPortraitPlaceholder.astro';
+import FounderPortrait from '../components/FounderPortrait.astro';
 import { facts, biography, site, ecosystem } from '../content/site';
 
 const title = 'My Story | Rob Houlding';
@@ -9,21 +9,21 @@ const description =
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/my-story">
-  <section class="bg-navy text-warm section-pad">
+  <section class="bg-page text-ink section-pad">
     <div class="container-site grid lg:grid-cols-2 gap-10 items-center">
       <div>
         <p class="eyebrow">My Story</p>
-        <h1 class="mt-4 text-4xl md:text-5xl text-warm">A Lifetime Developing Players. A Mission Advancing Coaches.</h1>
-        <p class="mt-5 text-warm/75 max-w-xl">
+        <h1 class="mt-4 text-4xl md:text-5xl text-ink">A Lifetime Developing Players. A Mission Advancing Coaches.</h1>
+        <p class="mt-5 text-muted max-w-xl">
           This is not a résumé. It is the path that led from long-term player development to building what coaches
           need next.
         </p>
       </div>
-      <FounderPortraitPlaceholder />
+      <FounderPortrait loading="eager" />
     </div>
   </section>
 
-  <article class="section-pad bg-warm">
+  <article class="section-pad bg-elevated">
     <div class="container-site prose-editorial">
       <h2>Early coaching and competitive foundation</h2>
       <p>
@@ -66,7 +66,8 @@ const description =
 
       <h2>Professional recognition</h2>
       <p>
-        Recognition followed the work, not the other way around: {facts.nationalTeacherOfTheYear}; {facts.golfDigest}
+        Recognition followed the work, not the other way around: {facts.nationalTeacherOfTheYear}
+        ({facts.nationalTeacherOfTheYearYear}); {facts.golfDigest}
         ({facts.golfDigestYear}). These honours reflect a career centred on player development rather than personal
         branding.
       </p>

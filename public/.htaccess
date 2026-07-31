@@ -1,4 +1,5 @@
 # GreenGeeks / Apache — RobHouldingGolf.com
+DirectoryIndex index.html index.php
 Options -Indexes
 
 <IfModule mod_rewrite.c>
@@ -14,12 +15,10 @@ Options -Indexes
   RewriteRule ^(login|register|forgot-password|reset-password)/?$ / [R=301,L,NC]
 
   # --- Base44 primary pages ---
-  RewriteRule ^Home/?$ / [R=301,L,NC]
-  RewriteRule ^About/?$ /my-story [R=301,L,NC]
-  RewriteRule ^about/?$ /my-story [R=301,L,NC]
-  RewriteRule ^Programs/?$ /my-story [R=301,L,NC]
-  RewriteRule ^programs/?$ /my-story [R=301,L,NC]
-  RewriteRule ^Contact/?$ /contact [R=301,L,NC]
+  RewriteRule ^Contact/?$ /contact [R=301,L]
+  RewriteRule ^Home/?$ / [R=301,L]
+  RewriteRule ^About/?$ /my-story [R=301,L]
+  RewriteRule ^Programs/?$ /my-story [R=301,L]
 
   # --- Legacy WordPress-era paths (Wayback / backlinks) ---
   RewriteRule ^about-rob-2/?$ /my-story [R=301,L,NC]

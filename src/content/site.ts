@@ -28,6 +28,7 @@ export const facts = {
   decadesInDevelopment: 'more than four decades',
   pgaClass: 'PGA of Canada Class “A” professional',
   nationalTeacherOfTheYear: 'PGA of Canada National Teacher of the Year',
+  nationalTeacherOfTheYearYear: '2013',
   golfDigest: 'Golf Digest World Top 75 International Teacher',
   golfDigestYear: '2022',
   playersMentioned: [
@@ -42,12 +43,32 @@ export const facts = {
   ],
 } as const;
 
+/** Credibility strip — keep claims centralized and easy to verify. */
 export const credibility = [
-  facts.nationalTeacherOfTheYear,
-  `${facts.golfDigest} (${facts.golfDigestYear})`,
-  `${facts.decadesInDevelopment} in player development`,
-  'Long-term coach and mentor to national champions and PGA Tour players',
-  'Founder of GolfCoachOS',
+  {
+    label: 'PGA of Canada National Teacher of the Year',
+    detail: '2013',
+  },
+  {
+    label: 'Golf Digest World Top 75 International Teacher',
+    detail: '2022',
+  },
+  {
+    label: 'More than four decades',
+    detail: 'in competitive player development',
+  },
+  {
+    label: '12 National Champions · 24 Team Canada members',
+    detail: 'Long-term coach and mentor',
+  },
+  {
+    label: '3 PGA Tour players · World No. 1 amateur · 5 Junior World winners · 2 NCAA Players of the Year',
+    detail: 'Players developed',
+  },
+  {
+    label: 'Founder of GolfCoachOS.com',
+    detail: 'Connected coaching ecosystem',
+  },
 ] as const;
 
 export const nav = [

@@ -8,11 +8,11 @@ const description =
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/speaking">
-  <section class="bg-navy text-warm section-pad">
+  <section class="bg-page text-ink section-pad">
     <div class="container-site max-w-3xl">
       <p class="eyebrow">Speaking</p>
-      <h1 class="mt-4 text-4xl md:text-5xl text-warm">Speaking, Education and Industry Collaboration</h1>
-      <p class="mt-5 text-warm/75">
+      <h1 class="mt-4 text-4xl md:text-5xl text-ink">Speaking, Education and Industry Collaboration</h1>
+      <p class="mt-5 text-muted">
         Rob has presented at professional coaching conferences and education forums internationally. His current
         work brings together long-term player development, coach decision-making, technology, AI and the business of
         modern coaching.
@@ -20,14 +20,14 @@ const description =
     </div>
   </section>
 
-  <section class="section-pad bg-warm">
+  <section class="section-pad bg-elevated">
     <div class="container-site grid lg:grid-cols-2 gap-12">
       <div>
         <h2 class="text-2xl md:text-3xl">Speaking themes</h2>
         <ul class="mt-6 space-y-3">
           {
             speakingTopics.map((t) => (
-              <li class="border-b border-stone pb-3 text-navy font-medium">{t}</li>
+              <li class="border-b border-white/10 pb-3 text-ink font-medium">{t}</li>
             ))
           }
         </ul>
@@ -35,14 +35,14 @@ const description =
       <div class="space-y-8">
         <div>
           <h2 class="text-2xl md:text-3xl">Event types</h2>
-          <p class="mt-4 text-charcoal/80">
+          <p class="mt-4 text-muted">
             Coach education forums, academy leadership gatherings, industry conferences, association PD days and
             closed strategy sessions for organizations shaping player-development systems.
           </p>
         </div>
         <div>
           <h2 class="text-2xl md:text-3xl">Audience outcomes</h2>
-          <ul class="mt-4 list-disc pl-5 space-y-2 text-charcoal/80">
+          <ul class="mt-4 list-disc pl-5 space-y-2 text-muted">
             <li>A clearer framework for decision-making under information overload</li>
             <li>Practical language for technology and AI that respects coach responsibility</li>
             <li>Shared standards for long-term junior and program development</li>

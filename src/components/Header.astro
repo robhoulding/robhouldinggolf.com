@@ -4,7 +4,7 @@ import { nav, ecosystem, site } from '../content/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="sticky top-0 z-40 border-b border-stone/60 bg-warm/95 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-page/90 backdrop-blur-md">
   <div class="container-site flex items-center justify-between gap-4 py-3 md:py-4">
     <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label={`${site.name} home`}>
       <img
@@ -14,7 +14,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         height="44"
         class="h-9 w-auto md:h-10"
       />
-      <span class="hidden sm:block font-serif text-lg text-navy leading-tight group-hover:text-navy-2">
+      <span class="hidden sm:block font-display text-lg text-ink leading-tight uppercase tracking-wide group-hover:text-accent">
         Rob Houlding
       </span>
     </a>
@@ -29,7 +29,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
               href={item.href}
               class:list={[
                 'px-2.5 py-2 text-sm font-medium rounded-sm',
-                active ? 'text-navy' : 'text-charcoal/70 hover:text-navy',
+                active ? 'text-ink' : 'text-muted hover:text-ink',
               ]}
               aria-current={active ? 'page' : undefined}
             >
@@ -50,7 +50,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </a>
       <button
         type="button"
-        class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-sm border border-navy/20 text-navy"
+        class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 text-ink"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-mobile-nav-toggle
@@ -63,7 +63,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </div>
   </div>
 
-  <div id="mobile-nav" class="lg:hidden hidden border-t border-stone/70 bg-warm" hidden>
+  <div id="mobile-nav" class="lg:hidden hidden border-t border-white/10 bg-elevated" hidden>
     <nav class="container-site flex flex-col py-3" aria-label="Mobile">
       {
         nav.map((item) => {
@@ -73,8 +73,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             <a
               href={item.href}
               class:list={[
-                'py-3 text-base font-medium border-b border-stone/50 last:border-0',
-                active ? 'text-navy' : 'text-charcoal/80',
+                'py-3 text-base font-medium border-b border-white/10 last:border-0',
+                active ? 'text-ink' : 'text-muted',
               ]}
               aria-current={active ? 'page' : undefined}
             >

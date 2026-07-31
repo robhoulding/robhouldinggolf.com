@@ -1,0 +1,21 @@
+---
+interface Props {
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  priority?: boolean;
+}
+
+const { class: className = '', loading = 'lazy' } = Astro.props;
+---
+
+<figure class:list={['overflow-hidden rounded-sm border border-white/10 bg-surface', className]}>
+  <img
+    src="/images/rob-founder-portrait.jpg"
+    alt="Rob Houlding, golf coach and founder of GolfCoachOS"
+    width="1003"
+    height="1024"
+    class="w-full h-full object-cover object-[center_20%] aspect-[4/5] md:aspect-[5/6]"
+    loading={loading}
+    decoding="async"
+  />
+</figure>

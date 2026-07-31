@@ -2,53 +2,53 @@
 import { site, nav, ecosystem } from '../content/site';
 ---
 
-<footer class="bg-navy text-warm/85">
+<footer class="bg-elevated text-muted border-t border-white/10">
   <div class="container-site section-pad grid gap-10 md:grid-cols-3">
     <div class="space-y-4">
-      <p class="font-serif text-2xl text-warm">Rob Houlding</p>
-      <p class="text-sm text-warm/70 max-w-sm">
+      <p class="font-display text-2xl text-ink uppercase tracking-wide">Rob Houlding</p>
+      <p class="text-sm text-muted max-w-sm">
         Long-term player-development coach. Founder of GolfCoachOS. Architect of Coaching in Context™.
       </p>
       <p class="text-sm">
-        <a class="hover:text-warm" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </div>
 
     <div>
-      <p class="text-xs uppercase tracking-[0.16em] text-gold mb-4">Explore</p>
+      <p class="text-xs uppercase tracking-[0.16em] text-accent mb-4">Explore</p>
       <ul class="space-y-2 text-sm">
         {nav.map((item) => (
           <li>
-            <a class="hover:text-warm" href={item.href}>{item.label}</a>
+            <a class="hover:text-ink" href={item.href}>{item.label}</a>
           </li>
         ))}
       </ul>
     </div>
 
     <div>
-      <p class="text-xs uppercase tracking-[0.16em] text-gold mb-4">Ecosystem</p>
+      <p class="text-xs uppercase tracking-[0.16em] text-accent mb-4">Ecosystem</p>
       <ul class="space-y-2 text-sm">
         <li>
-          <a class="hover:text-warm" href={ecosystem.foundational.href} data-analytics="ecosystem-golfcoachos">
+          <a class="hover:text-ink" href={ecosystem.foundational.href} data-analytics="ecosystem-golfcoachos">
             {ecosystem.foundational.name}
           </a>
         </li>
         {ecosystem.products.map((p) => (
           <li>
-            <a class="hover:text-warm" href={p.href} data-analytics={`ecosystem-${p.id}`}>
+            <a class="hover:text-ink" href={p.href} data-analytics={`ecosystem-${p.id}`}>
               {p.name}
             </a>
           </li>
         ))}
       </ul>
       <div class="mt-6 flex gap-4 text-sm">
-        <a class="hover:text-warm" href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
-        <a class="hover:text-warm" href={site.social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
+        <a class="hover:text-ink" href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a>
+        <a class="hover:text-ink" href={site.social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a>
       </div>
     </div>
   </div>
-  <div class="border-t border-warm/10">
-    <div class="container-site py-5 text-xs text-warm/50 flex flex-wrap gap-x-4 gap-y-2 justify-between">
+  <div class="border-t border-white/10">
+    <div class="container-site py-5 text-xs text-muted/70 flex flex-wrap gap-x-4 gap-y-2 justify-between">
       <p>© {new Date().getFullYear()} Rob Houlding Golf. All rights reserved.</p>
       <p>Coaching in Context™ · GolfCoachOS</p>
     </div>
