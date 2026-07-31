@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FounderPortrait from '../components/FounderPortrait.astro';
 import CredibilityStrip from '../components/CredibilityStrip.astro';
 import EcosystemSection from '../components/EcosystemSection.astro';
 import {
@@ -32,7 +31,7 @@ const jsonLd = [
     url: site.url,
     jobTitle: 'Golf Coach and Founder of GolfCoachOS',
     email: site.email,
-    image: new URL('/images/rob-founder-portrait.jpg', site.url).toString(),
+    image: new URL('/images/rob-hero-headshot.jpg', site.url).toString(),
     sameAs: [site.social.facebook, site.social.instagram],
     knowsAbout: [
       'Long-term player development',
@@ -84,18 +83,14 @@ const jsonLd = [
       <div class="fade-up-delay">
         <figure class="relative overflow-hidden rounded-sm border border-white/10 bg-surface">
           <img
-            src="/images/hero-junior-world.jpg"
-            alt="Rob Houlding celebrating with a junior player beside the Payne Stewart statue"
-            width="659"
-            height="983"
-            class="w-full h-full object-cover object-center aspect-[4/5] md:aspect-[5/6] brightness-[0.78] contrast-[0.9] saturate-[0.85]"
+            src="/images/rob-hero-headshot.jpg"
+            alt="Rob Houlding, golf coach and founder of GolfCoachOS"
+            width="789"
+            height="1024"
+            class="w-full h-full object-cover object-[center_18%] aspect-[4/5] md:aspect-[5/6]"
             loading="eager"
             decoding="async"
           />
-          <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-page/55 via-page/15 to-page/25"
-            aria-hidden="true"
-          ></div>
         </figure>
       </div>
     </div>
@@ -319,7 +314,17 @@ const jsonLd = [
   <section class="section-pad bg-page text-ink">
     <div class="container-site grid lg:grid-cols-5 gap-10 items-center">
       <div class="lg:col-span-2">
-        <FounderPortrait class="max-w-sm mx-auto lg:mx-0" />
+        <figure class="max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-sm border border-white/10 bg-surface">
+          <img
+            src="/images/hero-junior-world.jpg"
+            alt="Rob Houlding celebrating with a junior player beside the Payne Stewart statue"
+            width="659"
+            height="983"
+            class="w-full h-full object-cover object-center aspect-[4/5]"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
       <div class="lg:col-span-3">
         <h2 class="text-3xl md:text-4xl text-ink">About Rob Houlding</h2>
